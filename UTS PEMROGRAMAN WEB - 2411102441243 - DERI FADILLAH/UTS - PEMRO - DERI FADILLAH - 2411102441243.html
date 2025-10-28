@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTS</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9fafb;
+      padding: 40px;
+    }
+    h2 {
+      text-align: center;
+      color: #111827;
+    }
+    table {
+      width: 80%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #e5e7eb;
+      padding: 10px 15px;
+      text-align: center;
+    }
+    th {
+      background-color: #282a2e;
+      color: white;
+    }
+    tr:hover {
+      background-color: #f3f4f6;
+    }
+  </style>
+</head>
+<body text="#000000">
+  <h2>Input Data</h2>
+  <form id="formData">
+    <table width="80%">
+      <tr>
+        <td>NAMA LENGKAP</td>
+        <td>: <input type="text" id="nama" size="60"></td>
+      </tr>
+      <tr>
+        <td>NIM</td>
+        <td>: <input type="text" id="nim" size="60"></td>
+      </tr>
+      <tr>
+        <td>SEMESTER</td>
+        <td>: <input type="number" id="semester" size="60"></td>
+      </tr>
+      <tr>
+        <td>PROGRAM STUDI</td>
+        <td>:
+          <select id="prodi" required>
+            <option value="" selected>- Pilih studi -</option>
+            <option value="TI">Teknik Informatika</option>
+            <option value="MJ">Manajemen</option>
+            <option value="KR">Keperawatan</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td>EMAIL</td>
+        <td>: <input type="email" id="email" size="60" required></td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <input type="submit" value="Kirim Data"/>
+          <input type="reset" value="Hapus Semua"/>
+        </td>
+      </tr>
+    </table>
+  </form>
+
+  <h2>Tabel Mahasiswa</h2>
+  <table id="tabel">
+    <tr>
+      <th>No</th>
+      <th>Nama</th>
+      <th>Info</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>DERI FADILLAH</td>
+      <td>PRODI : TI SEMESTER : 3</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>UCUP MARKUCUP</td>
+      <td>PRODI : MJ SEMESTER : 3</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>SITI MARPUAH</td>
+      <td>PRODI : KR SEMESTER : 3</td>
+    </tr>
+  </table>
+
+  <script>
+    let dataMahasiswa = [];
+    const form = document.getElementById('formData');
+    const tabel = document.getElementById('tabel');
+    form.addEventListener('submit', function(e) 
+    {e.preventDefault();
+
+      let nama = document.getElementById('nama').value;
+      let nim = document.getElementById('nim').value;
+      let semester = document.getElementById('semester').value;
+      let prodi = document.getElementById('prodi').value;
+      let email = document.getElementById('email').value;
+
+      let mhs = {nama,nim,semester,prodi,email};
+      dataMahasiswa.push(mhs);
+      console.table(dataMahasiswa);
+      renderTable();
+      form.reset();
+    });
+
+    function renderTable() {
+      tabel.innerHTML = `
+        <tr>
+          <th>No</th>
+          <th>Nama</th>
+          <th>Info</th>
+        </tr> 
+      `;
+      dataMahasiswa.forEach((mhs, i) => {
+        tabel.innerHTML += `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${mhs.nama}</td>
+            <td>PRODI : ${mhs.prodi} | SEMESTER : ${mhs.semester} | EMAIL : ${mhs.email}</td>
+          </tr>
+        `;
+      });
+    }
+  </script>
+</body>
+</html>
